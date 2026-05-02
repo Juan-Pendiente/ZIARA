@@ -1,0 +1,264 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.icon-love {
+    width: 400px;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden; 
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/*---------------------- body_left -------------------------*/
+.body_left {
+    width: 300px;
+    height: 300px;
+    left: 0;
+    bottom: 110px;
+    position: absolute;
+    z-index: 98;
+
+}
+
+/*---------------------- body_left -------------------------*/
+
+/*---------------------- body_center -------------------------*/
+.container .love {
+    width: 520px; /* 13 * 40 */
+    height: 440px; /* 11 * 40 */
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    margin: -260px 0 0 -220px;
+    /*background-color: gray;*/
+}
+
+.love .block {
+    right: 0;
+    position: absolute;
+    visibility: hidden;
+    background-color: yellow;
+}
+
+.love .block div {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    background: url("../images/heart.png") no-repeat;
+    background-size: contain;
+    /*background-color: #c40908;*/
+    /*border: 1px solid silver;*/
+    box-sizing: border-box;
+}
+
+
+/*---------------------- body_center -------------------------*/
+
+/*---------------------- footer -------------------------*/
+@keyframes border {
+    0% {
+        width: 0;
+    }
+    5% {
+        width: 5%;
+    }
+    10% {
+        width: 10%;
+    }
+    15% {
+        width: 15%;
+    }
+    20% {
+        width: 20%;
+    }
+    25% {
+        width: 25%;
+    }
+    30% {
+        width: 30%;
+    }
+    35% {
+        width: 35%;
+    }
+    40% {
+        width: 40%;
+    }
+    45% {
+        width: 45%;
+    }
+    50% {
+        width: 50%;
+    }
+    55% {
+        width: 55%;
+    }
+    60% {
+        width: 60%;
+    }
+    65% {
+        width: 65%;
+    }
+    70% {
+        width: 70%;
+    }
+    75% {
+        width: 75%;
+    }
+    80% {
+        width: 80%;
+    }
+    85% {
+        width: 85%;
+    }
+    90% {
+        width: 90%;
+    }
+    95% {
+        width: 95%;
+    }
+    100% {
+        width: 100%;
+    }
+
+}
+.footer {
+    bottom: 30px;
+    position: relative;
+    z-index: 99;
+}
+.footer .border .border-top {
+    /*width: 0;*/
+    /*display: inline-block;*/
+    border-top: 3px solid black;
+    transform-origin: left center;
+    -webkit-animation: border 312 linear;
+    -o-animation: border 12s linear;
+    animation: border 12s linear;
+    animation-fill-mode : both;
+    /*border-bottom: none;*/
+}
+
+.footer .border .border-bottom {
+    /*width: 0;*/
+    /*display: inline-block;*/
+    float: right;
+    border-top: 3px solid red;
+    transform-origin: right center;
+    -webkit-animation: border 7s linear 12s;
+    -o-animation: border 7s linear 12s;
+    animation: border 7s linear 12s;
+    animation-fill-mode : both;
+    /*border-bottom: none;*/
+}
+
+.footer .copyright {
+    width: 100%;
+    height: 30px;
+    position: absolute;
+    bottom: -30px;
+    text-align: center;
+    /*background-color: gray;*/
+
+}
+
+.copyright div {
+    width: 30%;
+    line-height: 30px;
+    display: inline-block;
+}
+
+.copyright div span {
+    color: dimgray;
+}
+
+/*---------------------- footer -------------------------*/
+
+/*---------------------- fixes -------------------------*/
+.noselect {
+  -moz-user-select: none;     /* Firefox */
+  -webkit-user-select: none;  /* Chrome, Safari */
+  -ms-user-select: none;      /* IE/Edge antiguo */
+  user-select: none;          /* Estándar */
+}
+img[draggable="false"] {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/*---------------------- birthday message -------------------------*/
+.birthday-message {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 680px);
+    z-index: 120;
+    text-align: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3b1022;
+    text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+}
+
+.birthday-kicker {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #d01867;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    box-shadow: 0 8px 22px rgba(208, 24, 103, 0.18);
+}
+
+.birthday-message h1 {
+    font-size: 34px;
+    line-height: 1.08;
+    letter-spacing: 0;
+    margin-bottom: 10px;
+    color: #f01875;
+}
+
+.birthday-message p:last-child {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.66);
+    font-size: 17px;
+    line-height: 1.45;
+    color: #4a1730;
+    box-shadow: 0 10px 28px rgba(71, 21, 44, 0.14);
+}
+
+@media (max-width: 560px) {
+    .birthday-message {
+        top: 14px;
+        width: 94vw;
+    }
+
+    .birthday-message h1 {
+        font-size: 26px;
+    }
+
+    .birthday-message p:last-child {
+        font-size: 14px;
+        line-height: 1.35;
+        padding: 9px 12px;
+    }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MI PRINCESA ZIARA 💖</title>
+  <meta name="language" content="en-US">
+  <meta name="title" content="MI PRINCESA ZIARA 💖">
+  <meta name="description" content="Collecting this wasn't easy — your star is my motivation to keep going! Contributions are welcome too.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/love.css">
+</head>
+
+<body>
+  <!-- Audio -->
+<audio id="audios" preload="auto" loop>
+  <source src="MP3/1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón para activar sonido si fue bloqueado -->
+<div id="unmute" style="
+  position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+  background:#111; color:#fff; padding:10px 14px; border-radius:999px;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Ubuntu; font-size:14px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.25); z-index:9999; display:none;">
+  El sonido está bloqueado.
+  <button id="unmuteBtn" style="all:unset; cursor:pointer; font-weight:600; margin-left:8px;">
+    Activar sonido
+  </button>
+</div>
+
+<script>
+(function() {
+  const audio = document.getElementById('audios');
+  const pill  = document.getElementById('unmute');
+  const btn   = document.getElementById('unmuteBtn');
+
+  // Intentar reproducir con sonido inmediatamente
+  function tryPlayLoud() {
+    return audio.play();
+  }
+
+  // Si falla, reproducir en silencio y mostrar el botón
+  function fallbackMuted() {
+    try { audio.muted = true; } catch(e) {}
+    audio.play().then(() => {
+      pill.style.display = 'block';
+    }).catch(() => {
+      pill.style.display = 'block';
+    });
+  }
+
+  // Hacer que el botón active el sonido
+  btn.addEventListener('click', () => {
+    try { audio.muted = false; audio.currentTime = 0; } catch(e) {}
+    audio.play().then(() => {
+      pill.style.display = 'none';
+    }).catch(() => {});
+  });
+
+  // Cuando la página carga
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(() => {
+      tryPlayLoud().catch(fallbackMuted);
+    }, 0);
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      tryPlayLoud().catch(fallbackMuted);
+    });
+  }
+
+  // También activar sonido si haces clic/tap/tecla
+  ['click','touchstart','keydown'].forEach(ev => {
+    window.addEventListener(ev, function once(){
+      if (!audio.paused && !audio.muted) return;
+      try { audio.muted = false; } catch(e) {}
+      audio.play().finally(() => {
+        pill.style.display = 'none';
+      });
+      window.removeEventListener(ev, once);
+    }, { once:true, passive:true });
+  });
+
+})();
+</script>
+
+
+  <section class="birthday-message" aria-label="Mensaje de cumpleanos">
+    <p class="birthday-kicker">Feliz cumplea&ntilde;os</p>
+    <h1>MI PRINCESA ZIARA</h1>
+    <p>Hoy el juego m&aacute;s bonito es verte sonre&iacute;r. Que tu d&iacute;a est&eacute; lleno de amor, magia y deseos cumplidos.</p>
+  </section>
+  <div class="container noselect">
+    <div class="body_left">
+      <img src="images/biubiubiu.gif" alt="Animación" draggable="false">
+    </div>
+
+    <div class="body_center love">
+      <div class="block">
+        <div class="div1"></div>
+        <div class="div2"></div>
+        <div class="div3"></div>
+        <div class="div4"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer" aria-hidden="true">
+    <div class="border">
+      <div class="border-top"></div>
+      <div class="border-bottom"></div>
+    </div>
+  </div>
+
+  <script src="js/love.js"></script>
+
+  <script>
+    (function () {
+      const audio = document.getElementById('audios');
+      function tryPlay() {
+        audio.play().catch(() => {});
+        window.removeEventListener('click', tryPlay);
+        window.removeEventListener('touchstart', tryPlay);
+      }
+      window.addEventListener('click', tryPlay, { once: true });
+      window.addEventListener('touchstart', tryPlay, { once: true });
+    })();
+  </script>
+</body>
+</html>
